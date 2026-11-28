@@ -32,6 +32,30 @@
   `~/Documents/drive-report-2026-11-28.txt` on omarchy (not in git). The drives
   hold credentials and identity documents; nothing from them goes in this repo.
 
+## 2026-11-28 14:35 — THIRD freeze: it is the wall board, not cast. Board DISABLED.
+
+- **Third hard stop 12:27:28 ET**, same signature: `i915 ... GPU HANG: ecode
+  9:1:85dffffa, in Hyprland`, whole machine dead 8 s later. Cast was held OFF,
+  so the cast theory below is wrong.
+- **What all three share:** the wall board on screen. Timing, from
+  `flight-events.py`: shown 19:03:38 -> hang 20:03:25 (11-27); shown 11:29:14
+  -> hang 12:27:28 (11-28). About one hour of continuous showing both times.
+  No hourly timer in `Board.qml`; it animates continuously (glows, drift), and
+  Hyprland renders on the AMD chip and hands every frame to the Intel chip for
+  the laptop panel. The 11.5 h clean night is unexplained (panel may have been
+  blanked). Treat "board showing ~1 h on the laptop panel" as the reproducer.
+- **Done:** `systemctl --user disable --now bamware-wallboard.service`.
+  Bilal: "cannot use this machine with this crash, fix it NOW". Do not
+  re-enable until the hang is reproduced and fixed deliberately. Candidates:
+  board without continuous animation; board only on an AMD-driven screen;
+  Hyprland primary on Intel when no external is attached (see the
+  hyprland-amd-dgpu note; that choice was deliberate for the 6K).
+- **Forensics gaps found:** the GPU dump capture saved nothing (the script
+  tests the sysfs file with `-s`, which is always size 0; fix = always `cat`);
+  this laptop exposes no `/dev/watchdog`, so it does not reboot itself; the
+  firmware crash store was empty. The drive copies were killed by the freeze
+  and restarted 14:34 (rsync resumes).
+
 ## 2026-11-27/28 — omarchy froze twice; cast held off; Spotify fixed; freeze forensics added
 
 - **Freezes:** hard stops 11-27 16:57 (no log) and 20:03 (i915 "GPU HANG ...

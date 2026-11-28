@@ -25,7 +25,7 @@ cat > /usr/local/bin/bamware-gpu-hang-capture <<'EOF'
 journalctl -kf -n 0 -o cat | grep --line-buffered -i -E "GPU HANG|GPU error state saved|amdgpu.*(ring .* timeout|GPU reset)" | while read -r line; do
   ts=$(date +%Y%m%d-%H%M%S)
   for e in /sys/class/drm/card*/error; do
-    [[ -s $e ]] && cat "$e" > "/var/log/bamware-gpu/$ts-$(basename "$(dirname "$e")").txt" 2>/dev/null
+    cat "$e" > "/var/log/bamware-gpu/$ts-$(basename "$(dirname "$e")").txt" 2>/dev/null   # sysfs reports size 0, so never test with -s (2026-11-28: saved nothing)
   done
   echo "$ts $line" >> /var/log/bamware-gpu/hangs.log
   chmod -R o+rX /var/log/bamware-gpu; sync
