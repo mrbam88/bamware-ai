@@ -138,10 +138,13 @@ inputs, fc = [], ""
 for i, ((s, e), r) in enumerate(zip(parts, rendered)):
     f = (e - s) / dur(r)
     inputs += ["-i", str(r)]
-    fc += f"[{i}:v]setpts=PTS*{f:.5f},fps=30,scale=-2:1080,setsar=1[v{i}];"
+    # No fps= here: forcing 30 fps onto 24 fps renders repeated every fifth frame (a stutter in every cut
+    # from 2026-09-30 to v10). Keep each rendered frame, stretch its timestamps, write variable frame rate.
+    fc += f"[{i}:v]settb=1/90000,setpts=PTS*{f:.5f},scale=-2:1080,setsar=1[v{i}];"
 fc += "".join(f"[v{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=0[v]"
 ff(*inputs, "-i", song, "-filter_complex", fc, "-map", "[v]", "-map", f"{len(parts)}:a", "-c:v", "libx264", "-crf", "17",
-   "-preset", "slow", "-c:a", "aac", "-shortest", out)
+   "-preset", "slow", "-fps_mode", "vfr", "-enc_time_base", "1/90000", "-video_track_timescale", "90000",
+   "-c:a", "aac", "-shortest", out)
 print(f"wrote {out} ({dur(out):.1f}s)")
 if not a.no_post:
     subprocess.run(["bash", str(S / "discord_upload.sh"), f"🎬 {out.stem}: {a.dur:.0f} s, Higgsfield Genjutsu {a.resolution}, "

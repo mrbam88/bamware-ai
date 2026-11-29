@@ -739,6 +739,29 @@ last"), sheet the face across each take, pick the best, then the same chain
 lot at $0.21 each, so rendering a few and choosing is the cheapest quality
 lever. Take 6: dance-match 0.64, shimmer 0.080.
 
+**Family cut v11: the stutter was ours (2026-11-29, $0).** Applying the motion
+check from the parody work to the family video showed a repeated frame about
+every fifth frame (238 in 37 s; the source has none) in every cut from v2 to
+v10. Cause: `trend_video.py` and the tail retime forced `fps=30` onto renders
+that Higgsfield and Kling return at a smooth 24 fps. Fixed in `trend_video.py`
+(no `fps=`, variable frame rate out).
+Repair of the finished v10 without re-rendering:
+1. `mpdecimate=max=1` + `showinfo`, `-fps_mode vfr`, to JPEGs: 890 unique
+   frames with their true times.
+2. A uniform 24 fps retime drifts up to 313 ms against the song (each part had
+   its own stretch); the image concat demuxer quantises to 40 ms ticks and puts
+   holds back. What works: one-second sections, evenly spaced inside each
+   (max 48 ms from true), written with `settb=1/90000,setpts=<piecewise>/TB`
+   and `-fps_mode vfr -enc_time_base 1/90000`.
+3. End card appended, original audio copied. Result
+   `final/hotel_lobby_37_v11_1080p.mp4`: 18 low-motion frames left of 238,
+   frame spacing 37-44 ms, sync within ~20 ms of the source in 6 of 7 windows.
+Still open on this cut: Higgsfield itself turns 25 fps into 24 by dropping one
+frame a second (505 frames for a 21.32 s part), so feed it a 24 fps retime
+next time; her hair and outfit drift between shots; wide shots keep the
+source performers' dreads. Next levers: three takes per weak shot and pick,
+"Starlight Sharp" from the 720p master in place of Proteus.
+
 ## 7. Open questions
 
 1. Measured M3 Pro render time and quality for LTX-2.5 at 480p and 720p.
