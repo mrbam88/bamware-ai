@@ -26,8 +26,9 @@
   then erase WD_BLACK (for his Xbox), the Seagate and the old WD.
   `drive-format.sh` only knows the first two labels; extend it for the old
   drives when that step comes.
-- **Open decisions (asked, unanswered):** movies/TV as a single copy on the
-  SanDisk only? keep one of the three identical Windows VMs? Default until he
+- **Decided 11-29:** keep the newest Windows VM (`SeagateMac/Virtual Machines.localized`, differs from the others) and ONE June 2016 snapshot (inside `backupmacbook06_27_16`); the third, `BackupHD/Virtual Machines.localized`, is byte-identical to that snapshot and is not carried over (`~/drives/SANDISK-EXCLUDES.txt`). Not deleted yet.
+- **Open decision (asked, unanswered):** movies/TV as a single copy on the
+  SanDisk only? Default until he
   answers: carry everything over untouched.
 
 ## 2026-11-28 20:10 — Drive consolidation: THE GOAL (Bilal) and three more volumes
