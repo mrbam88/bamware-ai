@@ -716,6 +716,17 @@ missed the brief and Bilal scored it 0: the brief is the Hotel Lobby remake,
 real dance and real song. Best on-brief result so far is take 4 (Grok edit +
 24 fps retime + face pass), his score 4.
 
+**Take 5: polish of the on-brief remake (2026-11-29).** Grok edit (24 fps
+retime) -> `fal_topaz.py --model "Starlight Sharp"` 1.5x to 1080p ($0.02/s) ->
+FaceFusion at 1080p (M3, ~165 s per pass) -> `setpts=PTS*24/25,fps=25` + the
+original audio. Checks, all against the source shot:
+- dance-match (correlation of the frame-difference curves) 0.64, same as take 4;
+- shimmer (mean second difference / mean of that curve) 0.097 vs 0.094 source.
+Upscale modes on this clip: Proteus and Starlight HQ add almost nothing;
+Starlight Precise 2.5 is sharpest but doubles shimmer (0.142) and temporal
+filters did not remove it; Starlight Sharp is nearly as crisp and steady;
+Starlight HQ took 979 s. Visible gain over take 4 is modest. My score 4.
+
 ## 7. Open questions
 
 1. Measured M3 Pro render time and quality for LTX-2.5 at 480p and 720p.
