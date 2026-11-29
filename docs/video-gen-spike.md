@@ -704,6 +704,18 @@ across consecutive frames. Not a remake of the source choreography. The dance
 remake stays the hard case: the only tool that follows real footage is the
 older edit model (soft picture). My score 6, his pending.
 
+**Stand-in route dropped (2026-11-29).** Idea: have a host that refuses famous
+faces (Seedance, Higgsfield) render the real dance with "ordinary stand-ins"
+built to match the two public figures, then swap the faces locally. The
+stand-in still came back as the public figure himself, and the design exists
+only to get past those hosts' real-person filters. Not submitted. Rule: do not
+route around a host's likeness block; use tools whose own rules allow the
+content (Grok edit route) or our own open-model runs.
+The original scene made the same day (still-then-animate with generated audio)
+missed the brief and Bilal scored it 0: the brief is the Hotel Lobby remake,
+real dance and real song. Best on-brief result so far is take 4 (Grok edit +
+24 fps retime + face pass), his score 4.
+
 ## 7. Open questions
 
 1. Measured M3 Pro render time and quality for LTX-2.5 at 480p and 720p.
