@@ -1,5 +1,35 @@
 # State of the Union — Bamware
 
+## 2026-11-29 03:30 — Drive consolidation: ALL FIVE volumes copied to omarchy and verified
+
+- **On omarchy, `~/drives/`, each compared byte for byte with its source:**
+  ExtremePro (242 GB) and WD_BLACK (168 GB) from 11-28; BilalHD (300 GB,
+  everything EXCEPT `Media/TV Shows` and `Media/Movies`, 682 GB, which stay on
+  the old WD only until they go to the SanDisk); SeagateMac (310 GB);
+  BackupHD (273 GB). Nothing on any drive has been changed or erased.
+- **Analysis (`~/Documents/drive-report-old-drives-2026-11-28.txt`):** the old
+  drives are NOT backed up elsewhere (about 6 GB overlap with the first two).
+  Old WD = college-era Windows disk, mostly movies/TV, ~10 GB personal.
+  Seagate = first-MacBook years, a 72 GB Windows VM stored three times,
+  FatimaDellNYC laptop backup 125 GB. Unique data across all five ~1.6 TB;
+  fits the 3.6 TB SanDisk.
+- **Loose ends:** (1) SeagateMac: 10 permission-protected Mac system entries
+  incl. `.Trashes` not copied; Bilal runs `sudo rsync -rtl "<Seagate Mac
+  mount>/" ~/drives/SeagateMac/ && sudo chown -R bilal:bilal
+  ~/drives/SeagateMac`. (2) The first rsync pass skipped symlinks; fixed for
+  SeagateMac with `-rtl` (54,273 links, the only volume that has any).
+  (3) One NTFS-compressed file on the old WD was misread on first copy; the
+  checksum pass caught it, recopied, identical. Always run the content check.
+- **NEXT (Bilal present; sudo):** `sudo bash ~/.local/bin/drive-format.sh
+  ExtremePro` (SanDisk is plugged in) -> copy `~/drives/*` onto it and verify
+  -> copy Movies and TV from the old WD straight to the SanDisk and verify ->
+  then erase WD_BLACK (for his Xbox), the Seagate and the old WD.
+  `drive-format.sh` only knows the first two labels; extend it for the old
+  drives when that step comes.
+- **Open decisions (asked, unanswered):** movies/TV as a single copy on the
+  SanDisk only? keep one of the three identical Windows VMs? Default until he
+  answers: carry everything over untouched.
+
 ## 2026-11-28 20:10 — Drive consolidation: THE GOAL (Bilal) and three more volumes
 
 - **Goal, in his words:** "reconsolidate all my data to be able to fit
