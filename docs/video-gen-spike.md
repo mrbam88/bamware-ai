@@ -689,6 +689,21 @@ compared with the source clip's curve.
   curve unchanged. Picture is still soft (older model, 720p). Sent as take 4,
   my score 4.
 
+**Still-then-animate on Grok is the recipe for the viral look (2026-11-29, $0.72).**
+This is the creator workflow (script, one still per shot, a top video model
+animates it and makes its own audio), run end to end on xAI:
+1. `xai_video.py image-edit FRAME.png STILL.png --prompt ...` with
+   `grok-imagine-image-2.0` ($0.08): a real frame of the set with both people
+   replaced. Photoreal.
+2. `xai_video.py generate OUT.mp4 --image STILL.png --duration 8 --resolution
+   1080p --prompt "..."` on `grok-imagine-video-1.5` ($0.08/s, 38 s wall):
+   1920x1088, 24 fps, audio generated with the picture so lips and sound come
+   from one model. No keyframes: pins cause freezes.
+Motion curve has no freezes and no periodic spikes; faces photoreal and steady
+across consecutive frames. Not a remake of the source choreography. The dance
+remake stays the hard case: the only tool that follows real footage is the
+older edit model (soft picture). My score 6, his pending.
+
 ## 7. Open questions
 
 1. Measured M3 Pro render time and quality for LTX-2.5 at 480p and 720p.
