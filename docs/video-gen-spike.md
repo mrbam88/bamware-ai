@@ -727,6 +727,18 @@ Starlight Precise 2.5 is sharpest but doubles shimmer (0.142) and temporal
 filters did not remove it; Starlight Sharp is nearly as crisp and steady;
 Starlight HQ took 979 s. Visible gain over take 4 is modest. My score 4.
 
+**Take 5 scored 6 by Bilal; take 6 fixes the right-hand face at the source
+(2026-11-29).** His words on take 5: "at least it followed my directions and
+it's not too bad... Trump is perfect but Elon looks a bit different". A
+stronger FaceFusion pass (weight 1.0, third source photo) changed almost
+nothing: head shape and hair come from the Grok render. Fix: render three
+more edits with a fuller description (hair colour, hairline, forehead, jaw,
+"face, hair colour and head shape stay identical from the first frame to the
+last"), sheet the face across each take, pick the best, then the same chain
+(Starlight Sharp -> FaceFusion -> retime + original audio). Edit takes vary a
+lot at $0.21 each, so rendering a few and choosing is the cheapest quality
+lever. Take 6: dance-match 0.64, shimmer 0.080.
+
 ## 7. Open questions
 
 1. Measured M3 Pro render time and quality for LTX-2.5 at 480p and 720p.
