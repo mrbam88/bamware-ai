@@ -1,5 +1,27 @@
 # State of the Union — Bamware
 
+## 2026-11-28 20:10 — Drive consolidation: THE GOAL (Bilal) and three more volumes
+
+- **Goal, in his words:** "reconsolidate all my data to be able to fit
+  everything on the SanDisk ssd but WD drive is for my Xbox." So: the 4 TB
+  SanDisk Extreme Pro becomes the single home for everything; the WD_BLACK P40
+  ends up empty for the Xbox (it holds no data afterwards); every old drive is
+  fully erased at the end. "Do not delete" still binds until a verified copy
+  exists elsewhere.
+- **Two more drives plugged in 20:00 ET ("the last of my hard drives"),
+  read-only so far:** Seagate Backup Plus Slim 1 TB with two volumes (HFS+
+  "Seagate Backup Plus Drive" 317 GB used, 2014-2020 Mac backups incl. Time
+  Machine; exFAT "BackupHD" 304 GB) and a WD 1 TB spinning disk from ~2009
+  (NTFS "Bilal HD", 916 GB, 99% full, college-era, 2007-2016). About 1.5 TB;
+  omarchy has 1.3 TB free, so it does not all fit beside the first two copies.
+- **Indexes:** `drive-index.sh` user units write
+  `~/Documents/{SeagateMac,BackupHD,BilalHD}_index/files.tsv`. BilalHD done
+  (181,540 entries, 0 errors). Next: analyse, cross-check against the first
+  two drives for duplicates, then agree the order with Bilal.
+- **Rule for the order of operations:** never fewer than two copies of
+  anything until he says a category can go. The old WD is a spinning disk:
+  read it once, promptly.
+
 ## 2026-11-28 — Drive spring cleaning IN PROGRESS: both external drives copying to omarchy, then reformat
 
 - **Bilal:** "DO NOT DELETE ANYTHING", then (11-28): move both drives to this
