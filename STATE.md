@@ -16,7 +16,19 @@
   `~/drives/ExtremePro` and `~/drives/WD_BLACK`. Logs `~/drives/<name>.copy.log`,
   exit code `~/drives/<name>.copy.exit`. At 11:27: 377k of 2.59M and 695k of
   3.15M files; estimate ~4 h and ~2.5 h. Restart = rerun the same command.
-- **NEXT, in order. Do not skip a step:**
+- **19:17 ET: BOTH COPIES VERIFIED.** Copies finished exit 0 (the 12:27
+  freeze killed them once; restarted, rsync resumed). Index check: 2,589,417
+  and 3,148,166 files, 0 missing, 0 size mismatches. Content check (full
+  re-read of both sides): 0 content differences. The script wrote FAIL only
+  because 4 and 1,424 files differ in time stamp alone: npm files with an
+  invalid exFAT date that reads as 2107 on the drive and 1979 in the copy;
+  byte-identical. `drive-verify.sh` should not count those.
+- **Only step left: format, by Bilal.** `sudo bash ~/.local/bin/drive-format.sh
+  ExtremePro` then `... WD_BLACK`: finds the partition by label, refuses
+  unless the copy passed, asks him to type the label, then `mkfs.exfat -c 32K`.
+  Until he has run it, `~/drives/` AND the drives both hold the data; after it,
+  `~/drives/` is the only copy, so nothing there may be removed without him.
+- **Steps as planned (1 and 2 are done):**
   1. Both `.copy.exit` files say 0.
   2. Verify each copy against the saved index
      (`~/Documents/{ExtremePro,WD_BLACK}_index/files.tsv`: type, size, date,
