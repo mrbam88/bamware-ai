@@ -52,6 +52,29 @@ model → lay the original song back on → label and post
 this line is the earlier per-person pipeline, kept for the parts that still
 apply (likeness refs, grade, harness).
 
+## Public-figure parody remake (2026-11-29, Bilal: "decent work")
+
+Hosted swap tools (Higgsfield, Seedance, Kling) refuse famous faces on purpose;
+do not route around them. The chain that works and stays on the brief (same
+dance, same song), all in `scripts/video-spike/`, driven from the build server:
+
+1. Cut one shot, at most 8.7 s. Retime to 24 fps without dropping frames
+   (`setpts=PTS*25/24,fps=24`); a 25 fps source otherwise jumps once a second.
+2. `xai_env.sh xai_video.py edit SRC OUT --prompt ...` ($0.05/s). Name the
+   people AND describe hair, face shape and clothes; ask for the face to stay
+   identical from first frame to last. Render three takes, sheet each face
+   across the clip, pick the best.
+3. `fal_env.sh fal_topaz.py IN OUT --model "Starlight Sharp"` to 1080p
+   ($0.02/s). "Starlight Precise 2.5" is sharper but shimmers.
+4. FaceFusion identity pass, lips excluded (M3 only: Apple GPU).
+5. Retime back (`setpts=PTS*24/25,fps=25`) and lay the original audio on.
+6. Before sending: motion checks against the source (dance-match and shimmer,
+   `docs/video-gen-spike.md`), a face sheet, then post with an "AI parody"
+   label and my own score. Bilal scores after.
+
+Never deliver a different scene in place of the remake that was asked for.
+Keyframe pins freeze the motion; do not use them for dance.
+
 ## Tool routing (per-person tools; retired for two-person videos)
 
 | Need | Tool | Why |
