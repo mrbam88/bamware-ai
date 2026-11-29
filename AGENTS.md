@@ -84,7 +84,7 @@ keeps failing, propose a mechanism (hook, check, gate), not more text.
 - **Numbers (2026-10-20):** never a bare percentage. Say what it
   measures, used or left, of what total and period.
 - Direct recommendations, not option menus. Plan before building.
-- **Do only the step asked:** a plan is not approval.
+- **Do only what's asked.** No plan is approval.
 - RN + Express mental model; mobile/Node analogies land.
 - Specs are GitHub issues: story / scope / out-of-scope / acceptance criteria.
 - Tool use proportional to the ask. Fan-outs need an explicit ask.
