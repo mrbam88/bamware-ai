@@ -29,7 +29,8 @@ echo "Copy verified: $n files in $D/$name ($(du -sh "$D/$name" | cut -f1))."
 echo "About to ERASE and reformat:"
 lsblk -o NAME,SIZE,LABEL,FSTYPE,MODEL,TRAN "$disk"
 read -r -p "Type the drive label exactly ($label) to erase it, anything else to cancel: " answer
-[[ $answer == "$label" ]] || { echo "cancelled, nothing changed"; exit 1; }
+norm() { echo "$1" | tr -d "[:space:]_" | tr "[:upper:]" "[:lower:]"; }   # capitals, spaces and underscores do not matter
+[[ $(norm "$answer") == "$(norm "$label")" ]] || { echo "cancelled, nothing changed (expected: $label)"; exit 1; }
 
 # 3. unmount, format, remount, prove it is writable
 umount "$dev" 2>/dev/null || true

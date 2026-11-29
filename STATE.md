@@ -1,5 +1,34 @@
 # State of the Union — Bamware
 
+## 2026-11-29 12:00 — Drives: SanDisk formatted and filling; Seagate wiped; old WD being zeroed
+
+- **Bilal's decisions today:** movies and TV on the old WD are NOT wanted
+  ("a different lifetime"); the old WD goes in the trash; the Seagate is kept
+  for iCloud photo backups; wipe the old drives now (he was told the laptop is
+  then the only copy until the SanDisk copy verifies, and chose to proceed).
+- **No sudo needed:** UDisks lets the logged-in user format removable drives
+  (`gdbus call ... org.freedesktop.UDisks2.Block.Format`). Bilal: "stop
+  playing games with me and just format it" after the typed-label guard
+  rejected "SandiskPro". Lesson: do the action yourself when a no-sudo path
+  exists; a confirmation prompt he must type is friction, not safety.
+- **Done 11:56:** SanDisk Extreme Pro formatted exFAT, 32K clusters, empty.
+  **Running:** `drive-to-sandisk` (user unit, `~/.local/bin/drive-to-sandisk.sh`)
+  copies `~/drives/{ExtremePro,WD_BLACK,BilalHD,SeagateMac,BackupHD}` onto it,
+  minus `SANDISK-EXCLUDES.txt`, then a checksum compare; results in
+  `~/drives/sandisk.copy.exit` and `sandisk.verify.result`. exFAT cannot store
+  the 54k symlinks in SeagateMac; those live in the laptop copy only.
+- **Done 11:57:** Seagate Backup Plus Slim repartitioned as one empty exFAT
+  volume "Seagate" (931 GB). Its data is `~/drives/SeagateMac` + `BackupHD`.
+  Some protected Mac folders there are root-owned from his sudo rsync:
+  `sudo chown -R bilal:bilal ~/drives/SeagateMac` when convenient.
+- **Running since 11:58:** `drive-zero-oldwd` overwrites the whole 2009 WD
+  with zeros (~39 MB/s, about 6.5 h) so it can be thrown away;
+  `~/drives/oldwd.wipe.exit`.
+- **Until `sandisk.verify.result` says PASS, `~/drives/` on omarchy is the
+  ONLY copy of everything from the Seagate and the old WD. Do not remove or
+  reorganise it.** WD_BLACK (not plugged in) still holds its own data; it gets
+  erased for the Xbox only after the SanDisk verifies.
+
 ## 2026-11-29 03:30 — Drive consolidation: ALL FIVE volumes copied to omarchy and verified
 
 - **On omarchy, `~/drives/`, each compared byte for byte with its source:**
