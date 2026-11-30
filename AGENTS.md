@@ -60,7 +60,7 @@ Resolve BEFORE starting work; state it next to the context marker:
 | Cowork (Desktop/Web/mobile) | Composio → GITHUB_COMMIT_MULTIPLE_FILES |
 | Claude Code CLI / Sol / opencode | native git + gh |
 
-- **Native first (Bilal, 2026-10-27):** on a CLI use `git`/`gh`/`vercel`,
+- **Native first (2026-10-27):** on a CLI use `git`/`gh`/`vercel`,
   then first-party connectors; Composio last, never for GitHub.
 - A missing `gh` binary or container-git 403 does NOT mean "no access."
   Check the connector first.
@@ -72,7 +72,7 @@ Resolve BEFORE starting work; state it next to the context marker:
 
 ## 3. How does Bilal work?
 
-**100-word rule (Bilal, 2026-10-03):** every reply is 100 words max by default.
+**100-word rule (2026-10-03):** every reply is 100 words max by default.
 Answer or decision first; anything to approve in one line. He asks when he wants
 more. Enforced by a Claude Code Stop hook since 2026-10-27. When a text rule
 keeps failing, propose a mechanism (hook, check, gate), not more text.
@@ -81,15 +81,16 @@ keeps failing, propose a mechanism (hook, check, gate), not more text.
 [role policy](docs/bamware-agent-operating-system-prd.md#stakeholder--ceo-and-escalation-policy).
 
 - Short and sweet. Bullets over prose. No re-summaries.
-- **Numbers (Bilal, 2026-10-20):** never a bare percentage. Say what it
+- **Numbers (2026-10-20):** never a bare percentage. Say what it
   measures, used or left, of what total and period.
 - Direct recommendations, not option menus. Plan before building.
+- **Do only what's asked.** No plan is approval.
 - RN + Express mental model; mobile/Node analogies land.
 - Specs are GitHub issues: story / scope / out-of-scope / acceptance criteria.
 - Tool use proportional to the ask. Fan-outs need an explicit ask.
 - **Apartment lights, stereo, TVs:** `skills/bamware-smart-home` (server only;
   he is red-green colorblind, so no red/green).
-- Never mention Baat in responses or career materials (Bilal, 2026-09-16).
+- Never mention Baat in responses or career materials (2026-09-16).
   Project wording: skills/bilal-answers.
 
 ## Shared storage (2026-10-02)
