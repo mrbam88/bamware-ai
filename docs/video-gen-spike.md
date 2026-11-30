@@ -762,6 +762,27 @@ next time; her hair and outfit drift between shots; wide shots keep the
 source performers' dreads. Next levers: three takes per weak shot and pick,
 "Starlight Sharp" from the 720p master in place of Proteus.
 
+**Higgsfield wants 8n+1 frames at 24 fps (2026-11-30, family shot 7.36-11.20 s,
+$9.2 of a $10 cap).** Bilal scored v11 5/10 and asked for her hair and outfit
+to hold, true heights (6'0" and 5'5") and less jitter.
+- Higgsfield always returns 8n+1 frames at 24 fps. A 96-frame, 24 fps input
+  came back as 89 frames, evenly resampled (not trimmed), and measured four
+  times shakier than the source (shimmer 0.591 vs 0.118). A 97-frame input
+  came back as 97 frames, one to one, shimmer 0.139. The old 25 fps inputs
+  were hit the same way (533 frames -> 505). So: retime each shot to 24 fps
+  (`setpts=PTS*25/24,fps=24`), pad or trim to 8n+1 frames (borrow a frame from
+  the next shot and drop it afterwards), and bill rounds up to whole seconds.
+- Per-shot call with a prompt that names the source performers, describes her
+  from behind, bans dreadlocks/braids/sunglasses and states the heights with
+  the height image: no dreads in any of three takes, outfit steady front and
+  back. Takes still differ: one dropped his hand gestures, one gave her a neat
+  bob, one long hair; two put her bangles on his wrist. Render 2-3 takes per
+  shot and choose; add "he wears no jewellery" next time.
+- Finish: Starlight Sharp to 1080p, FaceFusion without the enhancer, back to
+  25 fps with the original audio, then Topaz `--factor 1 --fps 50` for
+  in-between frames (clean on this shot; $0.02/s).
+Sent as a single shot, my score 6.
+
 ## 7. Open questions
 
 1. Measured M3 Pro render time and quality for LTX-2.5 at 480p and 720p.
