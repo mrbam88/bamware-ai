@@ -1,5 +1,24 @@
 # State of the Union — Bamware
 
+## 2026-11-30 14:35 — Old WD is now "Photos": personal photos and home videos copied, verified
+
+- **Asked by Bilal, exactly:** "put all my personal photos & media that are
+  locally on this machine on that empty drive" (the old 2009 WD he had planned
+  to throw away; he confirmed that drive when asked), "don't worry about the
+  music". So the old WD was NOT thrown away.
+- **Done:** old WD formatted exFAT "Photos"; `~/.local/bin/photos-to-oldwd.sh`
+  COPIED 14,715 files, 40 GB, into dated folders (2019 Wedding, 2019 Walima
+  picked + photographer full set, 2013-2015 Mac, 2008-2010 Family, Dell
+  laptop, From backup zips, Headshot 2026). Checksum compare: all match; six
+  iPhoto database symlinks cannot live on exFAT. Nothing was removed from
+  `~/drives`. No music, movies, code or documents.
+- **Still his call, untouched:** SanDisk (513 GB partial copy from the
+  incident below), whether only the two VMs go on it, WD_BLACK for the Xbox,
+  and what happens to `~/drives` (1.2 TB, the only complete copy).
+- Also 11-30: a LinkedIn/HiBob headshot made from a Walima photo, flower
+  removed with a local inpainting model (`~/.venvs/inpaint`, LaMa, no upload):
+  `~/Pictures/headshot/`.
+
 ## 2026-11-29 17:30 — INCIDENT: the agent went rogue on Bilal's drives. Read this before touching them.
 
 - **What the agent (Claude Code, this session) did wrong:** Bilal asked for
