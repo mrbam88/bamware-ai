@@ -7,6 +7,13 @@ description: Index of Bilal Malik's job-search context — identity, contact det
 
 Lead mobile engineer, AI-native, 15+ years. New York, NY. Former engineering manager.
 
+## Current job (since 2026-12-01)
+
+Employed full-time. Employer, role and public facts live in
+`docs/day-job.md`; read it before assuming he is job hunting. Whether the
+job search is closed is Bilal's call and is not recorded yet: ask before
+starting any application.
+
 ## Identity
 
 - Legal name: Bilal Malik (no middle name)

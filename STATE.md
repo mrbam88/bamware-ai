@@ -1,5 +1,27 @@
 # State of the Union — Bamware
 
+## 2026-12-03 — Bilal has a day job: AI Product Engineer at Pelago (started 12-01)
+
+- **Bilal:** "this my new life now." He started full-time on 2026-12-01 and
+  asked on day 3 to save the basics here. Bamware continues around the job.
+- **Saved:** `docs/day-job.md` (new: role, start date, public company and
+  stack facts, sources), a pointer near the top of `skills/bilal-profile`,
+  a row in `docs/agent-context-index.md`.
+- **Boundary:** this repo is public. Only public-web facts are in the new
+  doc. Nothing learned inside Pelago is written here; it is a healthcare
+  company and privacy law (HIPAA) applies to it.
+- **Open for Bilal:** (1) is the job search closed? `job-guardrails` and the
+  mass-apply scripts still read as active; until he says, ask before any
+  application. (2) Where private Pelago notes should live for non-Claude
+  agents: the private `interviews` repo or Notion. The full research
+  (2026-12-03) sits in the Claude Project "Pelago", which other vendors'
+  agents cannot read. (3) Whether Bamware's own agents and accounts may be
+  used for Pelago work; until he says, they do not touch Pelago systems.
+- **Not done:** no Discord post (this Cowork runtime has no webhook);
+  `scripts/check-context.py` not run (no checkout). The change adds no
+  skill, leaves AGENTS.md alone and adds no new backticked skill-style name
+  to a skill file.
+
 ## 2026-11-25 — omarchy ran out of battery, was dark 37 h, then switched the apartment off (fixed)
 
 - **Bilal:** "my light not working?!!! this laptop randomly lost power and did a
