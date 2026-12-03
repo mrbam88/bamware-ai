@@ -41,7 +41,8 @@ This file is the one home for day-job facts. Link here; do not copy values.
 
 - TypeScript and Node on serverless AWS (Lambda, DynamoDB, SNS, AppSync,
   Bedrock). Infrastructure as code with CDK.
-- The mobile app is React Native.
+- A React Native app appears in its public Claude Code write-up. Which app
+  that is has not been confirmed.
 - Tools: Linear (tickets), Amplitude (analytics), Maestro (mobile UI tests).
 - Claude Code workflow: /spec, team review, /create_plan, /beads (a task
   map), /implement_plan, then a Maestro UI check.
