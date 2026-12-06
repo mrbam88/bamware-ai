@@ -103,3 +103,17 @@ For the first product milestone, mark Shipped only after:
 ## Release Manager behavior
 
 Keep WIP small. Split the bootstrap epic into concrete tickets, prefer work that moves the product toward the first paid fulfilled order, and do not expand into subscriptions or platform-scale rendering before that outcome works.
+
+## Review record: Video Dailies (2026-12-06)
+
+Bilal's own scores and notes for every video version live in the private
+artifact **Video Dailies**: https://claude.ai/artifact/SqtQuLXh8N2Cr6Y6r37C3X
+
+- Bilal, 2026-12-06: "i cant keep track of this stuff from memory and i cant
+  trust your rating". Agents **never score videos**. His score is the only
+  quality record; an agent metric may be shown only when labelled as one.
+- Before any video work, read his reviews (`ArtifactData` list `reviews` on
+  that URL). Add each new render to the page (upload as an asset, add a
+  `videos` row: project, label, date, cost, notes, src) before asking him.
+- Row notes state facts from the record only; write "No notes on record"
+  rather than guessing what changed.

@@ -1,5 +1,29 @@
 # State of the Union — Bamware
 
+## 2026-12-06 — Video work resumed; Bilal's own review page (Video Dailies)
+
+- **Bilal:** "not seeing any significant progress... the lip syncing is way
+  down", "i cant keep track of this stuff from memory and i cant trust your
+  rating". He asked for a simple web app to organise video reviews.
+- **Built ($0):** private artifact **Video Dailies**
+  https://claude.ai/artifact/SqtQuLXh8N2Cr6Y6r37C3X. 11 clips (Hotel Lobby
+  original, v4, v5, v8–v11, the 11-30 shot redo; parody takes 4–6) as 720p
+  assets; per clip his 1–10 score, Good/OK/Bad on faces, lip sync and motion,
+  and a note, kept in the page database. Two-up compare player with half speed.
+  Rule: agents never score videos (`docs/release-manager-adapters/bamware-video.md`).
+- **His first review (shot redo 7.36–11.20 s, 6/10):** dad's mouth looks
+  wrong, distortion on his back, mom much better, still the same height.
+- **Why the height held:** the redo stated heights in the prompt only; the
+  model copies the driving bodies. Now running (approved, ~$7): the same shot
+  with `height_true_driver.py` (her shrunk ~10% about her feet over plate2),
+  2 Higgsfield takes at 720p, no FaceFusion/upscale so the mouth is untouched.
+  Work dir on the M3: `~/Movies/video-spike/family_shot3/`.
+- **Mistakes to avoid (this session):** arguing with his eye using a metric;
+  quoting an earlier session's score as "mine"; unverified cost guesses; going
+  back to polishing the remake instead of guiding him.
+- **Open:** the Grok still-then-animate clip from 11-29 is not on the M3
+  (maybe the X1); the 11-30 Higgsfield inputs and prompt were not saved.
+
 ## 2026-12-03 — Bilal has a day job: AI Product Engineer at Pelago (started 12-01)
 
 - **Bilal:** "this my new life now." He started full-time on 2026-12-01 and
