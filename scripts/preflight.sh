@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Read-only session-start drift check.
+# Session-start drift check.
 #
 # Prints a short report to stdout in the format:
 #   context: <local-marker> [STALE — remote: <remote-marker>]
@@ -12,8 +12,9 @@
 # every session opens with a known drift baseline. Runnable standalone too:
 #   ~/code/<parent>/bamware-ai/scripts/preflight.sh
 #
-# Advisory only: always exits 0. Fixing drift is a separate command
-# (bootstrap.sh is idempotent).
+# Always exits 0. The one thing it fixes itself is a stale bamware-ai on a
+# clean main (fast-forward only); all other drift is reported, and fixing it
+# is a separate command (bootstrap.sh is idempotent).
 
 set -u
 
@@ -45,7 +46,26 @@ elif [ -z "$REMOTE_MARKER" ]; then
   MARKER_DISPLAY="$LOCAL_MARKER (remote unreachable)"
 elif [ "$LOCAL_MARKER" != "$REMOTE_MARKER" ]; then
   MARKER_DISPLAY="$LOCAL_MARKER (STALE — remote: $REMOTE_MARKER)"
-  DRIFT+=("bamware-ai stale: cd $AI_DIR && git pull")
+  # Self-heal. Skills are symlinks into this checkout, so a stale checkout is
+  # stale skills and rules on this machine: the X1 sat 427 commits behind from
+  # 2026-10-03 to 12-06 while every session printed "git pull" and none ran it.
+  # Fast-forward only, on a clean main only, bounded by timeouts; anything else
+  # is reported with its blocker. Opt out: BAMWARE_PREFLIGHT_NO_PULL=1.
+  branch="$(git -C "$AI_DIR" symbolic-ref --short -q HEAD || echo detached)"
+  dirty="$(git -C "$AI_DIR" status --porcelain --untracked-files=no | awk '{print $2}' | paste -sd' ')"
+  timeout 10 git -C "$AI_DIR" fetch -q origin main 2>/dev/null || true
+  behind="$(git -C "$AI_DIR" rev-list --count HEAD..origin/main 2>/dev/null || echo '?')"
+  if [ -z "${BAMWARE_PREFLIGHT_NO_PULL:-}" ] && [ "$branch" = "main" ] && [ -z "$dirty" ] \
+     && timeout 15 git -C "$AI_DIR" merge -q --ff-only origin/main >/dev/null 2>&1; then
+    LOCAL_MARKER="$(tr -d '\n' < "$AI_DIR/CONTEXT_VERSION" 2>/dev/null || true)"
+    MARKER_DISPLAY="$LOCAL_MARKER (fast-forwarded $behind commits)"
+  elif [ "$branch" != "main" ]; then
+    DRIFT+=("bamware-ai $behind commits behind and on branch $branch, not main: skills and rules here are stale")
+  elif [ -n "$dirty" ]; then
+    DRIFT+=("bamware-ai $behind commits behind; pull blocked by uncommitted $dirty: land or drop that edit, then cd $AI_DIR && git pull --ff-only")
+  else
+    DRIFT+=("bamware-ai $behind commits behind: cd $AI_DIR && git pull --ff-only")
+  fi
 else
   MARKER_DISPLAY="$LOCAL_MARKER"
 fi
