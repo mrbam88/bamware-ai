@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jarvis">
+<title>Jarvis</title>
+<style>
+/* One screen: a single large talk control, the state in words under it, the conversation below.
+   Warm palette to match the apartment buttons page. State is shown by shape and words, never by red or green. */
+:root {
+  --bg: #141210; --panel: #1f1b17; --fg: #f3ebe0; --muted: #a39686; --line: #3a322a;
+  --amber: #f0a13c; --ember: #d9682a; --cream: #f7e3c2;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.45 -apple-system, "SF Pro Text", Inter, system-ui, sans-serif;
+  padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 18px; -webkit-tap-highlight-color: transparent;
+}
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; color: var(--muted); }
+#meter { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+
+.stage { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-block: 8px; }
+#talk {
+  width: min(58vw, 230px); aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid var(--amber); background: transparent; color: var(--cream);
+  font: 600 22px/1.2 inherit; letter-spacing: 0.02em; cursor: pointer;
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+#talk:active { transform: scale(0.97); }
+#talk:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
+#talk[data-state="connecting"] { border-style: dashed; color: var(--muted); }
+#talk[data-state="listening"] { background: var(--panel); border-color: var(--amber); }
+#talk[data-state="speaking"] { background: var(--amber); border-color: var(--amber); color: #1a1208; }
+#talk[data-state="listening"] { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 0 14px rgba(240, 161, 60, 0.12); } }
+@media (prefers-reduced-motion: reduce) { #talk { animation: none !important; transition: none; } }
+#status { min-height: 1.5em; text-align: center; color: var(--muted); font-size: 16px; }
+#status.problem { color: var(--cream); border: 1px solid var(--ember); border-radius: 10px; padding: 10px 14px; }
+
+#log { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.turn { max-width: 88%; padding: 9px 13px; border-radius: 14px; overflow-wrap: anywhere; }
+.turn.you { align-self: flex-end; background: var(--panel); color: var(--fg); }
+.turn.jarvis { align-self: flex-start; border: 1px solid var(--line); color: var(--cream); }
+.turn.note { align-self: center; font-size: 14px; color: var(--muted); padding: 2px 8px; }
+.who { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.empty { color: var(--muted); font-size: 15px; text-align: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Jarvis</h1>
+  <div id="meter" aria-live="polite"></div>
+</header>
+
+<div class="stage">
+  <button id="talk" type="button" data-state="idle">Talk</button>
+  <div id="status" role="status" aria-live="polite">Tap to start talking.</div>
+</div>
+
+<div id="log" aria-label="Conversation">
+  <p class="empty" id="empty">Try: "dim the lights", "next song", or "what did we ship this week?"</p>
+</div>
+
+<script src="sdk.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const talk = $("talk"), statusEl = $("status"), logEl = $("log"), meter = $("meter");
+  let convo = null, session = null, startedAt = 0, jobTimer = null, hardStop = null, wake = null, pendingJobs = 0;
+
+  const setState = (state, label) => { talk.dataset.state = state; talk.textContent = label; };
+  const say = (text, problem = false) => { statusEl.textContent = text; statusEl.classList.toggle("problem", problem); };
+  function addTurn(kind, text) {
+    if (!text) return;
+    const empty = $("empty"); if (empty) empty.remove();
+    const el = document.createElement("div"); el.className = "turn " + kind;
+    if (kind !== "note") { const who = document.createElement("span"); who.className = "who"; who.textContent = kind === "you" ? "You" : "Jarvis"; el.append(who); }
+    el.append(document.createTextNode(text)); logEl.append(el); logEl.scrollTop = logEl.scrollHeight;
+  }
+  const post = (path, body) => fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json());
+
+  async function showUsage() {
+    try {
+      const u = await (await fetch("usage")).json();
+      meter.textContent = `${u.minutes_used} of ${u.minutes_cap} min used this month`;
+    } catch { meter.textContent = ""; }
+  }
+
+  // The two tools the talker can call. They run here, on the phone, and call back to the server over the tailnet.
+  const clientTools = {
+    apartment: async ({ action }) => {
+      const r = await post("tool/apartment", { action });
+      addTurn("note", r.ok ? `Did: ${action}` : `Could not do: ${action}`);
+      return r.result || (r.ok ? "Done." : "That failed.");
+    },
+    ask_bamware: async ({ question }) => {
+      const r = await post("tool/ask", { question });
+      if (r.ok) { pendingJobs += 1; addTurn("note", "Working on it in the background…"); }
+      return r.result || "I could not start that.";
+    },
+  };
+
+  // Background answers arrive here. Handing one to the talker as a message makes it read the answer out.
+  async function collectJobs() {
+    if (!convo) return;
+    try {
+      const j = await (await fetch("jobs")).json();
+      for (const job of j.ready) {
+        pendingJobs = Math.max(0, pendingJobs - 1);
+        convo.sendUserMessage(`BACKGROUND RESULT for the question "${job.question}": ${job.answer}`);
+      }
+    } catch { /* the next tick tries again */ }
+  }
+
+  async function start() {
+    if (!window.ElevenLabsClient) { say("The voice kit did not load from the server. Ask the assistant to run the voice install.", true); return; }
+    setState("connecting", "Connecting"); say("Opening the line…");
+    let s;
+    try {
+      const r = await fetch("session"); s = await r.json();
+      if (!r.ok) { setState("idle", "Talk"); say(s.error || "The server refused to open the line.", true); return; }
+    } catch { setState("idle", "Talk"); say("Cannot reach the server. Is this phone on Tailscale?", true); return; }
+    session = s; startedAt = Date.now();
+    const common = {
+      clientTools, dynamicVariables: s.dynamicVariables,
+      onConnect: () => { setState("listening", "Listening"); say("Go ahead. Tap the circle to hang up."); },
+      onDisconnect: () => finish("Line closed."),
+      onError: (message) => { addTurn("note", "Problem: " + (typeof message === "string" ? message : "connection error")); },
+      onModeChange: ({ mode }) => { if (convo) setState(mode === "speaking" ? "speaking" : "listening", mode === "speaking" ? "Speaking" : "Listening"); },
+      onMessage: ({ message, source, role }) => {
+        const mine = (source || role) === "user";
+        if (mine && String(message).startsWith("BACKGROUND RESULT")) return;   // our own hand-off, not something he said
+        addTurn(mine ? "you" : "jarvis", message);
+      },
+    };
+    try {
+      convo = await ElevenLabsClient.Conversation.startSession({ ...common, conversationToken: s.conversationToken, connectionType: "webrtc" });
+    } catch (first) {
+      // Some networks block the fast path. Fall back to the plain socket once, on a fresh session.
+      try {
+        await post("session/end", { id: s.id, seconds: 0 });
+        const r2 = await fetch("session?mode=websocket"); const s2 = await r2.json();
+        if (!r2.ok) throw new Error(s2.error || "refused");
+        session = s2; startedAt = Date.now();
+        convo = await ElevenLabsClient.Conversation.startSession({ ...common, signedUrl: s2.signedUrl, connectionType: "websocket" });
+      } catch (second) {
+        convo = null; setState("idle", "Talk");
+        const denied = /denied|NotAllowed|permission/i.test(String(first && first.message) + String(second && second.message));
+        say(denied ? "The microphone is blocked for this page. Allow it in the browser settings, then tap again." : "Could not open the line: " + (second.message || first.message || "unknown error"), true);
+        post("session/end", { id: session.id, seconds: 0 }).catch(() => {});
+        return;
+      }
+    }
+    jobTimer = setInterval(collectJobs, 2000);
+    hardStop = setTimeout(() => stop(), (s.max_seconds || 300) * 1000);   // never past this month's minutes
+    try { wake = await navigator.wakeLock?.request("screen"); } catch { /* optional */ }
+  }
+
+  function finish(note) {
+    if (!session) return;
+    const seconds = startedAt ? (Date.now() - startedAt) / 1000 : 0, id = session.id;
+    session = null; convo = null; clearInterval(jobTimer); clearTimeout(hardStop);
+    try { wake?.release(); } catch { /* already released */ } wake = null;
+    const body = JSON.stringify({ id, seconds });
+    if (!(navigator.sendBeacon && navigator.sendBeacon("session/end", new Blob([body], { type: "application/json" })))) post("session/end", { id, seconds }).catch(() => {});
+    setState("idle", "Talk");
+    say(pendingJobs > 0 ? note + " The answer still in progress will go to Discord." : note);
+    pendingJobs = 0; setTimeout(showUsage, 600);
+  }
+
+  async function stop() {
+    const c = convo; if (!c) return;
+    say("Hanging up…");
+    try { await c.endSession(); } catch { /* the disconnect handler runs either way */ }
+    finish("Line closed.");
+  }
+
+  talk.addEventListener("click", () => { if (talk.dataset.state === "idle") start(); else if (convo) stop(); });
+  addEventListener("pagehide", () => { if (session) finish("Line closed."); });
+  showUsage();
+})();
+</script>
+</body>
+</html>

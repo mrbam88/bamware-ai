@@ -1,5 +1,28 @@
 # State of the Union — Bamware
 
+## 2026-12-11 — Voice restarted: Jarvis on ElevenLabs, built, waiting for a key
+
+- **Bilal:** "It's time. I want the real thing. I want Jarvis." He approved
+  the primer's four recommendations: free test first, the "fast talker, slow
+  thinker" shape, phone first, and the keep rule (used on 10 of the first 14
+  days or shelve). Quality and speed matter more to him than the cost.
+- **Why the October try died:** `ask.log` holds 2 requests, both on day one;
+  a real question took 15 seconds behind a held button.
+- **Built ($0):** `services/voice` (README there). ElevenLabs Agents does the
+  audio and a fast model; its two tools run on the phone page and call the
+  server over the tailnet: apartment buttons, and a background hand-off to the
+  read-only repo agent whose answer is read out when it lands (or posted to
+  Discord if the page is closed). Server-side cap of 15 connected minutes a
+  month; the key never reaches the page. 17 unit tests.
+- **Deployed on omarchy:** `bamware-voice.service` on port 8789 behind tailnet
+  HTTPS. It answers "not set up" until a key exists.
+- **Blocked on Bilal:** an ElevenLabs account and API key (he signs up; no
+  agent creates accounts). Then `setup_agent.py` creates the agent and the
+  first real call can happen. Untested until then: every ElevenLabs request,
+  the microphone on the phone, and how the voice sounds.
+- **Boundary:** public ElevenLabs documentation only. Nothing from his day
+  job goes into this.
+
 ## 2026-12-11 — Job search closed: the factory's agents got Bilal hired
 
 - **Bilal:** "let's put a lid on it... hopefully we don't have to revisit
