@@ -1,5 +1,8 @@
 # Mass-apply from Claude Code CLI (no per-site permission prompts)
 
+> **Dormant since 2026-12-11.** The job search is closed. Do not run these
+> scripts unless Bilal reopens it. Kept as a record of what worked.
+
 Set up 2026-10-08 after the Chrome-extension flow kept stalling on site and
 domain permissions. Same rules as `skills/apply-to-job`: the assistant fills,
 Bilal approves each submit. **No auto-submit.**

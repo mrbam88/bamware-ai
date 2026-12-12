@@ -10,9 +10,12 @@ Lead mobile engineer, AI-native, 15+ years. New York, NY. Former engineering man
 ## Current job (since 2026-12-01)
 
 Employed full-time. Employer, role and public facts live in
-`docs/day-job.md`; read it before assuming he is job hunting. Whether the
-job search is closed is Bilal's call and is not recorded yet: ask before
-starting any application.
+`docs/day-job.md`.
+
+**The job search is closed (Bilal, 2026-12-11).** Do not apply, fill forms,
+tailor resumes, draft recruiter replies or run the mass-apply scripts. The
+rest of this skill and its siblings are kept as a dormant record. Reopen only
+on his explicit word in the current session.
 
 ## Identity
 

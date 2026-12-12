@@ -76,8 +76,10 @@ Env (private machines): `DISCORD_HOME_CHANNEL` + `DISCORD_ASSISTANT_CHANNEL` = C
   (Grok) that kept running on the leftover install after #197 until an agent
   removed that install on 2026-10-29; the brief then failed silently for two
   days.
-- **Interview-mail safety net (every daily-brief run, so 08:00, 08:30 and
-  every 2 h):** `scripts/interview-mail-alert.py`, no model. Searches Gmail
+- **Interview-mail safety net (OFF since 2026-12-11: the job search is
+  closed; `JOB_SEARCH=open` in `daily-brief.env` turns it back on, along with
+  the newspaper's career section; when on it runs every daily-brief run, so
+  08:00, 08:30 and every 2 h):** `scripts/interview-mail-alert.py`, no model. Searches Gmail
   through the read-only broker for interview-related mail from the last two
   days and posts sender, time and subject of anything not shown before to
   `#chief-of-staff`; shown ids in

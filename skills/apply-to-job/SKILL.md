@@ -5,6 +5,9 @@ description: The procedure for filling out and submitting an online job applicat
 
 # Apply to a job
 
+**Dormant since 2026-12-11.** The job search is closed; see the top of
+job-guardrails. Do not run this procedure unless Bilal reopens the search.
+
 Thin orchestration. Each step delegates to the skill that owns it.
 
 ## 0. Ground rules

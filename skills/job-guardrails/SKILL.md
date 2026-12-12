@@ -1,9 +1,16 @@
 ---
 name: job-guardrails
-description: Company scope rules for Bilal Malik's job applications. As of 2026-09-24 there is no company block list; any employer may be applied to. Use before starting any application, and when evaluating whether a posting is in scope.
+description: CLOSED 2026-12-11, no applications without Bilal's explicit word. Company scope rules for Bilal Malik's job applications. As of 2026-09-24 there is no company block list; any employer may be applied to. Use before starting any application, and when evaluating whether a posting is in scope.
 ---
 
 # Application guardrails
+
+## CLOSED: no applications (Bilal, 2026-12-11)
+
+Bilal started a full-time job on 2026-12-01 and closed the job search on
+2026-12-11. **Do not start, fill or submit any application.** This rule wins
+over everything below, which is kept as a dormant record of how the 2026
+search ran. Reopen only on his explicit word in the current session.
 
 ## Company scope: no blocks (Bilal, 2026-09-24)
 

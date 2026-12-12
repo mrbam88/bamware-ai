@@ -6,7 +6,10 @@ Every skill in this repo. Fetch any of them over plain HTTPS:
 https://raw.githubusercontent.com/mrbam88/bamware-ai/main/skills/<name>/SKILL.md
 ```
 
-## Job search
+## Job search (closed 2026-12-11, dormant)
+
+Bilal has a full-time job. These skills are kept as a record and stay unused
+until he reopens the search himself.
 
 | Skill | Use it for |
 |---|---|

@@ -1,5 +1,31 @@
 # State of the Union — Bamware
 
+## 2026-12-11 — Job search closed: the factory's agents got Bilal hired
+
+- **Bilal:** "let's put a lid on it... hopefully we don't have to revisit
+  this again for many, many, many years." Two weeks into the day job
+  (`docs/day-job.md`) and happy there. He calls this the software factory's
+  biggest success: agents found the postings, wrote the resumes, filled and
+  sent the applications and kept the tracker. The winning application went
+  out in an agent batch with an agent-written resume he never edited by hand.
+  He did every interview himself.
+- **Closed, nothing deleted:** `job-guardrails` now opens with a hard stop (no
+  applications without his explicit word); `bilal-profile`, `apply-to-job`,
+  the skills index and `docs/mass-apply-cli.md` are marked dormant.
+- **Morning newspaper:** `scripts/daily-brief.sh` has a `JOB_SEARCH` switch,
+  default `closed`: no interview-mail alert every 2 h, no interview mail
+  prefetch, no "Career / Interviews" section, and the writer is told to drop
+  job-hunt items. `JOB_SEARCH=open` in `daily-brief.env` restores all three.
+- **Private record:** final counts and the retrospective (what worked, what
+  failed) are on the Notion Job Tracker page and in the private career repo.
+- **What failed, for next time:** the model-driven mail watcher missed the
+  winning company's mail twice in late October; duplicate fills before the
+  guard existed; statuses in the tracker went stale once volume passed what
+  one person could confirm.
+- **Still open from 2026-12-03:** where private day-job notes live for
+  non-Claude agents, and whether Bamware agents may touch day-job work (until
+  he says, they do not).
+
 ## 2026-12-03 — Bilal has a day job: AI Product Engineer at Pelago (started 12-01)
 
 - **Bilal:** "this my new life now." He started full-time on 2026-12-01 and
@@ -10,9 +36,8 @@
 - **Boundary:** this repo is public. Only public-web facts are in the new
   doc. Nothing learned inside Pelago is written here; it is a healthcare
   company and privacy law (HIPAA) applies to it.
-- **Open for Bilal:** (1) is the job search closed? `job-guardrails` and the
-  mass-apply scripts still read as active; until he says, ask before any
-  application. (2) Where private Pelago notes should live for non-Claude
+- **Open for Bilal:** (1) is the job search closed? Answered 2026-12-11:
+  closed, see the entry above. (2) Where private Pelago notes should live for non-Claude
   agents: the private `interviews` repo or Notion. The full research
   (2026-12-03) sits in the Claude Project "Pelago", which other vendors'
   agents cannot read. (3) Whether Bamware's own agents and accounts may be
