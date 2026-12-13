@@ -51,6 +51,16 @@ his life gets the same page. Primers on private matters (money, health, career)
 are not listed or linked in this public repo; they are linked from the private
 Notion page for that area.
 
+Voice restart (2026-12-11): [Jarvis Voice Primer](https://claude.ai/artifact/WMgu1SRUb2J4eFZvcTrGv7)
+(why push-to-talk died at 2 requests in 14 days; ElevenLabs for the audio at
+about $0.08 a connected minute; the "fast talker, slow thinker" shape; four
+decisions, all approved the same day; built as `services/voice`).
+Voice research (2026-12-12): [Voice Field Guide](https://claude.ai/artifact/CoqAdvvmcA7GbbdRrQNqHA)
+(state of human-like voice in December 2026 from public sources: cloud models
+ranked on naturalness, task success, speed and price; monthly cost at 10 to 60
+minutes a day; what runs locally on the M3 Pro; an engineering checklist. Open
+recommendation: keep ElevenLabs and run a side-by-side with Gemini 4 Live).
+
 ## When to write one
 
 - Any complex personal decision, not only Bamware ones (2026-11-15).
