@@ -14,6 +14,9 @@
 # moved to ~/.claude/skills-archive/<date>/, never deleted. Why: 2026-11-03 the
 # Mac had 63 skills, the server 58, with different third-party sets installed
 # by different sessions — "many different software factories" (Bilal).
+# Two things are never strays: ~/.claude/skills/synced (the claude.ai account
+# sync writes it) and links into /usr/share (skills the OS ships). Archiving
+# either breaks something this repo does not own (found on the X1, 2026-12-06).
 
 set -u
 MODE="${1:-fix}"
@@ -51,8 +54,13 @@ for e in "$DEST"/*; do
   [ -e "$e" ] || [ -L "$e" ] || continue
   name="$(basename "$e")"
   target="$(readlink "$e" 2>/dev/null || true)"
+  case "$name" in
+    # claude.ai account sync (anthropic-skills:*); archiving it breaks that sync
+    synced) continue ;;
+  esac
   case "$target" in
     "$CATALOG"/*) ;;                # ours
+    /usr/share/*) ;;                # shipped by the OS (omarchy, diagnose-crash)
     *) strays+=("$name") ;;
   esac
 done
