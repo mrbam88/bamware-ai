@@ -16,7 +16,7 @@ STATE = os.environ.get("VOICE_STATE", f"{HOME}/.local/state/bamware/voice")
 BUTTONS = os.environ.get("VOICE_BUTTONS", "http://127.0.0.1:8787")
 API = "https://api.elevenlabs.io"
 LLM = os.environ.get("VOICE_LLM", "gemini-2.5-flash")          # the fast talker; any id from the agent's LLM list
-TTS_MODEL = os.environ.get("VOICE_TTS_MODEL", "eleven_flash_v2_5")
+TTS_MODEL = os.environ.get("VOICE_TTS_MODEL", "eleven_flash_v2")   # the API accepts only turbo v2 or flash v2 for English agents
 VOICE_ID = os.environ.get("VOICE_VOICE_ID", "")                # empty = the platform default voice
 MAX_SECONDS = int(os.environ.get("VOICE_MAX_SESSION_SECONDS", "300"))
 SILENCE_HANGUP = int(os.environ.get("VOICE_SILENCE_HANGUP", "40"))   # seconds of quiet before the line closes itself
@@ -164,6 +164,8 @@ def main():
         code, out = call("POST", "/v1/convai/tools", key, body)
         if code >= 300 or "id" not in out: print(f"tool {name}: FAILED {code} {out}", file=sys.stderr); return 1
         ids[name] = out["id"]; print(f"tool {name}: created")
+        # Save at once: if the agent step fails, a rerun must update these tools, not pile up copies.
+        with open(state_path, "w") as f: json.dump({**state, "tools": ids}, f, indent=2)
     body = agent_body([ids["apartment"], ids["ask_bamware"]]); agent_id = env.get("ELEVENLABS_AGENT_ID") or state.get("agent_id")
     if agent_id:
         code, out = call("PATCH", f"/v1/convai/agents/{agent_id}", key, body)
