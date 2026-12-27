@@ -31,7 +31,8 @@ same session.** Record only what's known: "model unknown" beats a guess.
 | Monitor | **6K monitor** (Kuycon G32P, 32" 6K) | Built-in 3-way USB switch: M3, X1 and server. Usually the M3's display |
 | TV | **Samsung Living Room 65" TV** (Samsung QBQ90, 4K) | Display via a Ugreen USB-C to HDMI cable |
 | TV | **TCL 55" 4K TV** (TCL 55R615) | Display via a Realtek USB-C to HDMI adapter |
-| Phone | iPhone 15 Pro | Physical test device; pairs with the `mac` |
+| Phone | **iPhone Duo** (storage unknown) | Bilal's phone since 2026-12-26; foldable. Pairing with the `mac` for Xcode not confirmed |
+| Phone | iPhone 15 Pro | Previous phone, physical test device; pairs with the `mac`. Whether he kept it is not confirmed |
 | Tablet | iPad Pro (model unknown) | Planned Omarchy second screen (to-do in `docs/omarchy-thinkpad-desktop.md`) |
 | Pointing | Apple Magic Trackpad (USB) | At the desk, via the monitor's USB hub |
 | Keyboard | External USB keyboard (SONiX, model unknown) | At the desk; Bilal prefers the X1's built-in keyboard |
